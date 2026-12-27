@@ -26,31 +26,26 @@ DEFAULT_FIXED_COST = 2300.0
 
 # ============================================================
 # THEME STATE
-# ============================================================
-
-if "appearance" not in st.session_state:
-    st.session_state.appearance = "Light"
-
-appearance = st.session_state.appearance
-DARK = appearance == "Dark"
+# Fixed high-contrast light theme. Dark/light switching is disabled.
+appearance = "Light"
+DARK = False
 
 THEME = {
-    "bg": "#101827" if DARK else "#F2F6FC",
-    "surface": "#182438" if DARK else "#FFFFFF",
-    "surface2": "#22334B" if DARK else "#EAF1FA",
-    "sidebar": "#0B1423" if DARK else "#FFFFFF",
-    "text": "#F3F7FF" if DARK else "#172B4D",
-    "muted": "#B5C3D8" if DARK else "#52657E",
-    "border": "#31445F" if DARK else "#D9E3F0",
-    "primary": "#36BFFA" if DARK else "#087EA4",
-    "secondary": "#34D399" if DARK else "#07866F",
-    "accent": "#FDBA74" if DARK else "#F07842",
-    "purple": "#C4B5FD" if DARK else "#7256C7",
-    "danger": "#FB7185" if DARK else "#D94B62",
-    "success": "#34D399" if DARK else "#13866C",
-    "chart_grid": "#34445A" if DARK else "#E3EAF3",
+    "bg": "#F5F6F8",
+    "surface": "#FFFFFF",
+    "surface2": "#EEF1F4",
+    "sidebar": "#FFFFFF",
+    "text": "#202A35",
+    "muted": "#596675",
+    "border": "#DCE2E8",
+    "primary": "#147D72",
+    "secondary": "#8FEDE1",
+    "accent": "#D97745",
+    "purple": "#7665A8",
+    "danger": "#C6535C",
+    "success": "#1C9356",
+    "chart_grid": "#E3E7EB",
 }
-
 
 def inject_theme():
     t = THEME
@@ -89,7 +84,7 @@ def inject_theme():
         .block-container {{
             max-width: none !important;
             width: 100% !important;
-            padding: 1.1rem 1.5rem 2.5rem 2.5rem !important;
+            padding: 2rem 1.8rem 2.5rem 2.2rem !important;
         }}
 
         /* Sidebar */
@@ -343,38 +338,6 @@ def inject_theme():
             filter: brightness(0.92);
         }}
 
-        /* Icon-only theme toggle */
-        .st-key-theme_toggle button,
-        .st-key-theme_toggle button:hover,
-        .st-key-theme_toggle button:focus,
-        .st-key-theme_toggle button:active {{
-            min-height: 46px !important;
-            min-width: 46px !important;
-            width: 46px !important;
-            height: 46px !important;
-            padding: 0 !important;
-            margin: 0 !important;
-            border: none !important;
-            outline: none !important;
-            box-shadow: none !important;
-            border-radius: 50% !important;
-            background: transparent !important;
-            color: {t['text']} !important;
-            font-size: 1.65rem !important;
-            font-weight: 700 !important;
-            line-height: 1 !important;
-        }}
-
-        .st-key-theme_toggle button p,
-        .st-key-theme_toggle button span {{
-            color: {t['text']} !important;
-            font-size: 1.65rem !important;
-        }}
-
-        .st-key-theme_toggle button:hover {{
-            opacity: 0.75 !important;
-        }}
-
         /* Portal styling */
         .portal-brand {{
             font-size: 0.72rem;
@@ -456,6 +419,31 @@ def inject_theme():
             outline: 2px solid {t['primary']} !important;
             outline-offset: 2px !important;
         }}
+
+        .topbar-title {{
+            color: #202A35 !important;
+            font-size: 1.45rem !important;
+            font-weight: 800 !important;
+            line-height: 1.5 !important;
+            letter-spacing: -0.4px;
+            margin: 0 0 5px 0 !important;
+            padding: 0 !important;
+        }}
+
+        .topbar-meta {{
+            color: #596675 !important;
+            font-size: 0.92rem !important;
+            line-height: 1.6 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }}
+
+        .topbar {{
+            padding: 0.35rem 0 0.85rem 0;
+            margin: 0 0 0.35rem 0;
+            width: 100%;
+        }}
+
         </style>
         """,
         unsafe_allow_html=True,
@@ -838,50 +826,24 @@ day_per_order = div(
 
 
 # ============================================================
-# PORTAL HEADER + THEME SWITCH
-# ============================================================
+# PORTAL HEADER
 
-top_left, theme_col, session_col = st.columns([8, 0.65, 1.2])
-
-with top_left:
-    st.markdown("### ZIPTTO · NIGHT OPERATIONS")
-
-    st.caption(
-        f"Workspace / {page}  ·  "
-        f"{start_date:%d %b %Y} – {end_date:%d %b %Y}"
-    )
-
-with theme_col:
-    st.markdown(
-        "<div style='height:5px'></div>",
-        unsafe_allow_html=True,
-    )
-
-    theme_icon = "☀️" if DARK else "🌙"
-
-    if st.button(
-        theme_icon,
-        key="theme_toggle",
-        help="Switch to light mode" if DARK else "Switch to dark mode",
-        use_container_width=True,
-    ):
-        st.session_state.appearance = (
-            "Light" if DARK else "Dark"
-        )
-        st.rerun()
-
-with session_col:
-    st.markdown(
-        f'<div style="text-align:right;'
-        f'color:{THEME["muted"]};padding-top:12px">'
-        f'<b>{appearance} mode</b><br>Session 2026</div>',
-        unsafe_allow_html=True,
-    )
+st.markdown(
+    f"""
+    <div class="topbar">
+        <div class="topbar-title">ZIPTTO ? NIGHT OPERATIONS</div>
+        <div class="topbar-meta">
+            Workspace / {page}
+            &nbsp; ? &nbsp;
+            {start_date:%d %b %Y} ? {end_date:%d %b %Y}
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 st.divider()
 
-
-# ============================================================
 # 01. DASHBOARD
 # ============================================================
 
