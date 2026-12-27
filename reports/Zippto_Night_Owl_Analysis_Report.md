@@ -1,4 +1,4 @@
-# ZIPPTO NIGHT OWL
+﻿# ZIPPTO NIGHT OWL
 ## The Economics of Late-Night Delivery
 
 **Project:** India AI Open Round 2 — Data Analyst (Build)  
@@ -167,71 +167,81 @@ Night refunds are 0.91 percentage points higher. The difference should be invest
 
 ## 6. Free-Delivery Experiment
 
-The experiment dataset contains 42,000 assigned users.
+The experiment dataset contains 42,000 assigned users. Each customer appears once in the assignment population.
 
 | Group | Assigned users | Night converters | Night orders |
 |---|---:|---:|---:|
 | Control | 20,902 | 4,426 | 13,589 |
 | Free delivery | 21,098 | 4,542 | 15,754 |
 
+### Assignment balance checks
+
+- 42,000 assignment rows and 42,000 unique customers.
+- No duplicate customer assignments were found.
+- Both groups represented all four operating cities.
+- Average days since signup: 256.57 for control and 253.62 for treatment.
+- Maximum absolute difference in city share: 0.50 percentage points.
+
+These checks indicate reasonable balance on the measured characteristics. They do not independently establish that assignment was random.
+
 ### Experiment outcomes
 
 | Metric | Control | Free delivery |
 |---|---:|---:|
-| Night conversion rate | 21.18% | 21.53% |
+| Night conversion rate | 21.1750% | 21.5281% |
 | Night orders per assigned user | 0.6501 | 0.7467 |
 | Night orders per converting user | 3.07 | 3.47 |
-| Night AOV | ₹474.54 | ₹475.54 |
-| Contribution per assigned user | ₹38.44 | ₹25.71 |
+| Night AOV | INR 474.54 | INR 475.54 |
+| Contribution per assigned user | INR 38.44 | INR 25.71 |
 
 ### Statistical findings
 
-**Conversion**
-- Difference: +0.35 percentage points
-- 95% confidence interval: -0.43 to +1.14 percentage points
-- p-value: 0.377
-- Interpretation: The conversion improvement is not statistically significant.
+**Conversion rate**
 
-**Order frequency**
-- Relative lift: +14.86%
-- Difference: approximately +0.097 night orders per assigned user
-- 95% bootstrap confidence interval: approximately +0.067 to +0.126
-- Interpretation: Order frequency increased significantly.
+- Absolute difference: +0.3531 percentage points.
+- Relative difference: approximately +1.67%.
+- Two-proportion z-statistic: approximately 0.883.
+- Two-sided p-value: approximately 0.377.
+- Interpretation: The conversion-rate difference is not statistically significant at the 5% level.
+
+**Night order frequency per assigned user**
+
+- Control mean: 0.6501 orders.
+- Treatment mean: 0.7467 orders.
+- Relative lift: approximately 14.86%.
+- Welch t-statistic: approximately 6.39.
+- Two-sided p-value: approximately 1.64e-10.
+- 95% confidence interval for the mean difference: approximately +0.067 to +0.126 orders per assigned user.
+- Interpretation: Treatment users placed significantly more night orders per assigned user.
 
 **Contribution per assigned user**
-- Difference: approximately -₹12.73
-- 95% confidence interval: approximately -₹14.35 to -₹11.12
-- Welch test p-value: approximately 7.31 × 10⁻⁵⁴
-- Interpretation: Contribution per assigned user decreased significantly.
 
-**AOV**
-- Control: ₹474.54
-- Free delivery: ₹475.54
-- Difference: approximately ₹0.99
-- Interpretation: The observed AOV difference is small. No strong evidence of an AOV improvement was found.
+- Control mean: INR 38.4422.
+- Treatment mean: INR 25.7081.
+- Difference (treatment minus control): approximately -INR 12.73.
+- Relative decrease: approximately 33.13%.
+- Welch t-statistic for control minus treatment: approximately 15.48.
+- Two-sided p-value: approximately 7.31e-54.
+- 95% confidence interval for control minus treatment: approximately INR 11.12 to INR 14.35.
+- Interpretation: Contribution per assigned user was significantly lower in the free-delivery group.
 
-### Novelty effect
-
-Weekly treatment lift in night order frequency declined over the experiment:
-
-- First week: +36.57%
-- Second week: +27.19%
-- Third week: +12.05%
-- Fourth week: +14.42%
-- Fifth week: +10.19%
-- Sixth week: +12.51%
-- Seventh week: +7.47%
-- Final week: approximately -0.03%
-
-The declining weekly lift suggests that the initial response to free delivery weakened over time.
+The contribution comparison includes order-level net revenue, rider cost, packaging cost and linked refund revenue adjustments. It excludes common fixed night-store costs, which are included separately in the overall night economics.
 
 ### Experiment conclusion
 
-Free delivery increased order frequency but did not produce a statistically significant conversion improvement. More importantly, contribution per assigned user declined.
+Free delivery increased night-order frequency, but did not produce a statistically significant improvement in the percentage of users who ordered. It also reduced contribution per assigned user significantly.
 
-A universal free-delivery rollout is therefore not recommended.
+The evidence therefore does not support a blanket free-delivery rollout. Targeted incentives should be tested against incremental contribution, not order volume alone.
 
-The experiment comparison excludes common fixed night-store costs from contribution per assigned user; those costs are included separately in the overall night unit economics.
+The weekly treatment lift declined over the observation period. This is descriptive evidence of a changing response over time, not proof of a causal novelty effect.
+
+### Statistical limitations
+
+- Tests assume independent assigned users and valid group assignment.
+- Balance checks cover city and signup-date tenure, not every possible baseline characteristic.
+- The order-frequency and contribution tests compare user-level outcomes, including users with zero night orders.
+- Statistical significance does not remove the need to verify implementation, assignment integrity and business relevance.
+- The experiment's variable contribution comparison excludes common fixed store costs.
 
 ---
 
@@ -243,28 +253,26 @@ The experiment comparison excludes common fixed night-store costs from contribut
 
 ### Three supporting findings
 
-1. Night contribution is negative at **-₹24.36 per order**, while day contribution is positive at ₹94.88.
-2. Bengaluru is closest to night profitability at -₹4.69 per order, whereas Hyderabad and Gurugram have substantially weaker night economics.
-3. Free delivery increased order frequency but reduced contribution per assigned user by approximately ₹12.73.
+1. Night contribution is negative at **INR 24.36 per order**, while day contribution is positive at INR 94.88.
+2. Bengaluru is closest to night profitability at -INR 4.69 per order, whereas Hyderabad and Gurugram have substantially weaker night economics.
+3. Free delivery increased night-order frequency by 14.86% but reduced contribution per assigned user by approximately INR 12.73, or 33.13%.
 
 ### Recommended actions
 
 - Prioritise Bengaluru for controlled night-demand optimisation.
 - Review Hyderabad and Gurugram store utilisation and fixed-cost absorption.
 - Test minimum-basket thresholds and targeted customer incentives instead of universal free delivery.
-- Investigate the higher night refund rate.
-- Monitor contribution per order, repeat behaviour, and refund rate together before expanding operations.
+- Investigate the higher night GMV refund rate.
+- Monitor fully allocated contribution per order, variable contribution per assigned user, repeat behaviour and service quality before expanding operations.
 
 ### Risks and limitations
 
 - The analysis uses a supplied historical dataset, not verified live company operations.
 - The analysis period covers a limited number of post-launch weeks.
 - Contribution estimates depend on the supplied cost assumptions.
+- Experiment balance checks do not prove the assignment mechanism was random.
 - The weekly experiment lift is descriptive and should not independently be interpreted as proof of a causal novelty effect.
-- The AOV comparison is descriptive; repeated orders from the same customers can violate independent-observation assumptions in an order-level statistical test.
-
----
-
+- The AOV comparison is descriptive; repeated orders from the same customers require user-level methods for valid inference.
 ## 8. AI Usage and Judgment
 
 ### Where AI helped

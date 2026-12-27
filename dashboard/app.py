@@ -605,11 +605,14 @@ def filtered_orders(cities, start, end):
         )
     ].copy()
 
+    # Refunds must follow their ORIGINAL delivered orders.
+    # Never classify refunds using their transaction date.
+
+    selected_order_ids = set(frame["order_id"].dropna())
+
     refund_period = refunds_all[
-        refunds_all["order_date"].between(
-            pd.Timestamp(start), pd.Timestamp(end)
-        )
-    ]
+        refunds_all["base_order_id"].isin(selected_order_ids)
+    ].copy()
 
     refund_summary = (
         refund_period.groupby("base_order_id")
