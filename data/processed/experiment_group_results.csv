@@ -1,0 +1,3 @@
+experiment_group,assigned_users,night_converting_users,total_night_orders,total_night_gmv,total_variable_contribution,average_night_orders_per_user,average_night_gmv_per_user,average_contribution_per_user,night_conversion_pct,average_orders_per_converting_user,night_aov
+control,20902,4426,13589,6448561.05,803518.2908,0.6501291742416994,308.5140680317673,38.44217255764998,21.17500717634676,3.070266606416629,474.54272205460296
+free_delivery,21098,4542,15754,7491593.21,542388.658,0.74670584889563,355.08546829083326,25.708060384870606,21.528106929566786,3.468516072214883,475.5359407134696

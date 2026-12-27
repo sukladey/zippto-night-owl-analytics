@@ -1,0 +1,39 @@
+
+ZIPPTO NIGHT OWL — DATA CLEANING SUMMARY
+========================================
+
+Raw order rows: 340249
+
+Timestamp normalization:
+  Legacy POS UTC rows: 102224
+  App local IST rows: 238025
+  Unparseable timestamps: 0
+
+City standardization:
+  Order/store city mismatches corrected: 57029
+  Unmatched store IDs: 0
+
+Duplicate handling:
+  Extra duplicate order rows removed: 3702
+  Rows belonging to duplicate IDs: 7404
+  Conflicting duplicate IDs: 0
+  Duplicate refund rows removed: 0
+
+Test data:
+  Test rows removed: 900
+
+Cancelled rows excluded: 8661
+
+Final datasets:
+  Delivered orders: 316981
+  Unique refund records: 10005
+  Unmatched refund links: 0
+
+Delivered orders with missing delivery duration:
+  0
+
+Refund GMV: -3374553.45
+
+Files:
+  data/processed/orders_clean.csv
+  data/processed/refunds_clean.csv
